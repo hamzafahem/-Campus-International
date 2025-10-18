@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .company-name {
+            font-size: 20pt;
+            font-weight: bold;
+            color: #FF6B35;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 18pt;
+            text-decoration: underline;
+            margin: 30px 0;
+        }
+
+        .info {
+            margin: 20px 0;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+
+        table,
+        th,
+        td {
+            border: 2px solid #333;
+        }
+
+        th {
+            background-color: #f5f5f5;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+        }
+
+        .montant {
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .reste {
+            margin: 20px 0;
+            font-weight: bold;
+        }
+
+        .signature {
+            margin-top: 50px;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 1cm;
+            left: 2cm;
+            right: 2cm;
+            text-align: center;
+            font-size: 9pt;
+            color: #666;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="company-name">Campus International Maroc</div>
+    </div>
+
+    <h1>REÇU DE PAIEMENT</h1>
+
+    <div class="info">
+        <p><span class="label">Reçu N° :</span> <span th:text="${recu.reference}"></span></p>
+        <p><span class="label">DATE :</span> <span th:text="${dateFormatee}"></span></p>
+    </div>
+
+    <p>
+        Nous soussignés. <strong>CAMPUS INTERNATIONAL</strong> à CASABLANCA, déclare par la
+        présente avoir reçu une somme de <strong th:text="${montantFormate} + ' DH'"></strong>,
+        par virement (non remboursable) de la part de
+        <strong>M. <span th:text="${client.nomComplet}"></span></strong>
+        titulaire du CIN N° <strong th:text="${client.cin}"></strong>.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>DESCRIPTION</th>
+                <th style="width: 30%;">MONTANT</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td th:text="${recu.description}"></td>
+                <td class="montant" th:text="${montantFormate} + ' DH'"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="reste">
+        <p>
+            <span class="label">Reste (frais de bureau après l'obtention d'admission finale) :</span>
+            <span th:text="${resteFormate} + ' DH'"></span>
+        </p>
+    </div>
+
+    <div class="signature">
+        <p class="label">Signature :</p>
+        <p><strong>CAMPUS INTERNATIONAL MAROC</strong></p>
+    </div>
+
+    <div class="footer">
+        <p>16, Rue Des Asphodèles Quartier berger, 3ème étage. Maarif extension – Casablanca</p>
+        <p>+212 (664) 999 824 / 212 (522) 492 191 - contact@campusinternational.ma</p>
+    </div>
+</body>
+
+</html>

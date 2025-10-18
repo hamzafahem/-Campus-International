@@ -1,0 +1,28 @@
+/* ============================================
+   PRINT STYLES FOR PDF RECEIPTS
+   ============================================ */
+
+@media print {
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .page-break {
+        page-break-after: always;
+    }
+
+    table {
+        page-break-inside: avoid;
+    }
+}

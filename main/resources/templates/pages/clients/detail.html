@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/base}">
+
+<head>
+    <title>Détails Client</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <a th:href="@{/clients}" class="text-orange-600 hover:text-orange-700 mb-4 inline-block">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Retour à la liste
+            </a>
+            <div class="flex justify-between items-center">
+                <h1 class="text-3xl font-bold text-gray-800">
+                    <i class="fas fa-user mr-3" style="color: #FF6B35;"></i>
+                    <span th:text="${client.nomComplet}"></span>
+                </h1>
+                <a th:href="@{/recus/create(clientId=${client.id})}" class="btn btn-primary">
+                    <i class="fas fa-plus mr-2"></i>
+                    Nouveau Reçu
+                </a>
+            </div>
+        </div>
+
+        <!-- Client Info Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Total Payé -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-semibold uppercase mb-1">Total Payé</p>
+                        <h3 class="text-2xl font-bold text-green-600">
+                            <span
+                                th:text="${client.totalPaye != null ? #numbers.formatDecimal(client.totalPaye, 1, 2) : '0.00'}"></span>
+                            DH
+                        </h3>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-check-circle text-green-600 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Reste -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-semibold uppercase mb-1">Reste à Payer</p>
+                        <h3 class="text-2xl font-bold text-red-600">
+                            <span
+                                th:text="${client.totalReste != null ? #numbers.formatDecimal(client.totalReste, 1, 2) : '0.00'}"></span>
+                            DH
+                        </h3>
+                    </div>
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-exclamation-circle text-red-600 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nombre de Reçus -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-semibold uppercase mb-1">Nombre de Reçus</p>
+                        <h3 class="text-2xl font-bold text-blue-600"
+                            th:text="${client.nombreRecus != null ? client.nombreRecus : 0}"></h3>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-file-invoice text-blue-600 text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Client Details -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Informations Personnelles -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-orange-500">
+                    <i class="fas fa-id-card mr-2"></i>
+                    Informations Personnelles
+                </h2>
+
+                <div class="space-y-3">
+                    <div class="flex justify-between py-2 border-b border-gray-100">
+                        <span class="text-gray-600 font-semibold">CIN:</span>
+                        <span class="text-gray-800" th:text="${client.cin}"></span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-gray-100">
+                        <span class="text-gray-600 font-semibold">Téléphone:</span>
+                        <span class="text-gray-800" th:text="${client.telephone}"></span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b border-gray-100" th:if="${client.email}">
+                        <span class="text-gray-600 font-semibold">Email:</span>
+                        <span class="text-gray-800" th:text="${client.email}"></span>
+                    </div>
+                    <div class="flex justify-between py-2">
+                        <span class="text-gray-600 font-semibold">Ville:</span>
+                        <span class="text-gray-800" th:text="${client.ville}"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Informations Académiques -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4 pb-2 border-b-2 border-orange-500">
+                    <i class="fas fa-graduation-cap mr-2"></i>
+                    Informations Académiques
+                </h2>
+
+                <div class="space-y-3">
+                    <div class="flex justify-between py-2">
+                        <span class="text-gray-600 font-semibold">Pays de Destination:</span>
+                        <span class="badge badge-info" th:text="${client.paysDestination.libelle}"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

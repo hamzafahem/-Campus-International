@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <footer th:fragment="footer" class="bg-gray-800 text-white mt-12 no-print">
+        <div class="container mx-auto px-4 py-8">
+            <div class="text-center">
+                <p>&copy; <span th:text="${#dates.year(#dates.createNow())}">2025</span> Campus International Maroc.
+                    Tous droits réservés.</p>
+                <p class="text-gray-400 text-sm mt-2">16, Rue Des Asphodèles, Quartier Berger - Casablanca</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

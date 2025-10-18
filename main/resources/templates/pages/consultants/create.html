@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/base}">
+
+<head>
+    <title>Nouveau Consultant</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- Page Header -->
+        <div class="mb-8">
+            <a th:href="@{/consultants}" class="text-orange-600 hover:text-orange-700 mb-4 inline-block">
+                <i class="fas fa-arrow-left mr-2"></i>
+                Retour à la liste
+            </a>
+            <h1 class="text-3xl font-bold text-gray-800">
+                <i class="fas fa-user-tie mr-3" style="color: #FF6B35;"></i>
+                Nouveau Consultant
+            </h1>
+        </div>
+
+        <!-- Form -->
+        <div class="bg-white rounded-lg shadow-md p-8 max-w-3xl mx-auto">
+            <form th:action="@{/consultants/create}" th:object="${consultantDTO}" method="post" data-validate>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Prénom -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Prénom <span class="required">*</span>
+                        </label>
+                        <input type="text" th:field="*{prenom}" class="form-control" placeholder="Ex: Karim" required>
+                        <span class="form-error" th:if="${#fields.hasErrors('prenom')}" th:errors="*{prenom}"></span>
+                    </div>
+
+                    <!-- Nom -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Nom <span class="required">*</span>
+                        </label>
+                        <input type="text" th:field="*{nom}" class="form-control" placeholder="Ex: BENNANI" required>
+                        <span class="form-error" th:if="${#fields.hasErrors('nom')}" th:errors="*{nom}"></span>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Email
+                        </label>
+                        <input type="email" th:field="*{email}" class="form-control"
+                            placeholder="Ex: k.bennani@campusinternational.ma">
+                        <span class="form-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                    </div>
+
+                    <!-- Téléphone -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Téléphone <span class="required">*</span>
+                        </label>
+                        <input type="tel" th:field="*{telephone}" class="form-control" placeholder="Ex: 0661234567"
+                            data-validation="phone" required>
+                        <span class="form-error" th:if="${#fields.hasErrors('telephone')}"
+                            th:errors="*{telephone}"></span>
+                    </div>
+
+                    <!-- Matricule -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Matricule
+                        </label>
+                        <input type="text" th:field="*{matricule}" class="form-control" placeholder="Ex: CONS001">
+                        <span class="form-help">Laissez vide pour génération automatique</span>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200 mt-6">
+                    <a th:href="@{/consultants}" class="btn btn-secondary">
+                        <i class="fas fa-times mr-2"></i>
+                        Annuler
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save mr-2"></i>
+                        Enregistrer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

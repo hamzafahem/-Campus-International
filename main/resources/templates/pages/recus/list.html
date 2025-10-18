@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout/base}">
+
+<head>
+    <title>Liste des Reçus</title>
+</head>
+
+<body>
+    <div layout:fragment="content">
+        <!-- Page Header -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+            <h1 class="text-3xl font-bold text-gray-800">
+                <i class="fas fa-file-invoice mr-3" style="color: #FF6B35;"></i>
+                Liste des Reçus
+            </h1>
+            <a th:href="@{/recus/create}" class="btn btn-primary">
+                <i class="fas fa-plus mr-2"></i>
+                Nouveau Reçu
+            </a>
+        </div>
+
+        <!-- Filters -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="form-label">Pays</label>
+                    <select class="form-control" onchange="filterByPays(this.value)">
+                        <option value="">Tous les pays</option>
+                        <option value="FRANCE">France</option>
+                        <option value="ESPAGNE">Espagne</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="CHINE">Chine</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Type de Frais</label>
+                    <select class="form-control" onchange="filterByType(this.value)">
+                        <option value="">Tous les types</option>
+                        <option value="INSCRIPTION">Inscription</option>
+                        <option value="BUREAU">Bureau</option>
+                        <option value="PRE_INSCRIPTION">Pré-inscription</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Date Début</label>
+                    <input type="date" class="form-control" id="date-debut">
+                </div>
+                <div>
+                    <label class="form-label">Date Fin</label>
+                    <input type="date" class="form-control" id="date-fin">
+                </div>
+            </div>
+            <div class="mt-4 flex justify-end">
+                <button onclick="applyFilters()" class="btn btn-primary">
+                    <i class="fas fa-filter mr-2"></i>
+                    Appliquer les filtres
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-semibold uppercase">Total Reçus</p>
+                        <h3 class="text-2xl font-bold text-gray-800" th:text="${#lists.size(recus)}"></h3>
+                    </div>
+                    <div class="stat-icon blue">
+                        <i class="fas fa-file-invoice"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-semibold uppercase">Avec Reste</p>
+                        <h3 class="text-2xl font-bold text-orange-600">
+                            <span th:text="${#lists.size(#lists.select(recus, r -> r.reste > 0))}"></span>
+                        </h3>
+                    </div>
+                    <div class="stat-icon orange">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-500 text-sm font-semibold uppercase">Remboursés</p>
+                        <h3 class="text-2xl font-bold text-red-600">
+                            <span th:text="${#lists.size(#lists.select(recus, r -> r.estRembourse))}"></span>
+                        </h3>
+                    </div>
+                    <div class="stat-icon red">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reçus Table -->
+        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase">Référence</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase">Date</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase">Client</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase">Pays</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase">Type</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase">Montant</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase">Reste</th>
+                            <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 uppercase">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr th:each="recu : ${recus}" class="hover:bg-gray-50 transition">
+                            <td class="px-6 py-4">
+                                <span class="font-bold text-gray-800" th:text="${recu.reference}"></span>
+                            </td>
+                            <td class="px-6 py-4 text-sm text-gray-600"
+                                th:text="${#temporals.format(recu.dateRecu, 'dd/MM/yyyy')}"></td>
+                            <td class="px-6 py-4">
+                                <div>
+                                    <p class="font-medium text-gray-800" th:text="${recu.clientNom}"></p>
+                                    <p class="text-sm text-gray-500" th:text="${recu.clientCin}"></p>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="badge" th:classappend="${recu.pays.name() == 'FRANCE'} ? 'badge-info' : 
+                                                       ${recu.pays.name() == 'ESPAGNE'} ? 'badge-danger' :
+                                                       ${recu.pays.name() == 'UK'} ? 'badge-gray' : 
+                                                       'badge-warning'" th:text="${recu.pays.libelle}">
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="text-sm text-gray-600" th:text="${recu.typeFrais.libelle}"></span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="font-bold text-green-600"
+                                    th:text="${#numbers.formatDecimal(recu.montant, 1, 2)} + ' DH'"></span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="font-bold"
+                                    th:classappend="${recu.reste > 0} ? 'text-red-600' : 'text-gray-400'"
+                                    th:text="${#numbers.formatDecimal(recu.reste, 1, 2)} + ' DH'"></span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex space-x-2">
+                                    <a th:href="@{/recus/{id}/preview(id=${recu.id})}"
+                                        class="text-blue-600 hover:text-blue-800 transition" data-tooltip="Aperçu">
+                                        <i class="fas fa-eye text-lg"></i>
+                                    </a>
+                                    <a th:href="@{/recus/{id}/pdf(id=${recu.id})}" target="_blank"
+                                        class="text-red-600 hover:text-red-800 transition" data-tooltip="PDF">
+                                        <i class="fas fa-file-pdf text-lg"></i>
+                                    </a>
+                                    <button th:if="${recu.reste > 0 && !recu.estRembourse}"
+                                        th:onclick="'marquerRembourse(' + ${recu.id} + ')'"
+                                        class="text-orange-600 hover:text-orange-800 transition"
+                                        data-tooltip="Marquer remboursé">
+                                        <i class="fas fa-undo text-lg"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(recus)}">
+                            <td colspan="8" class="px-6 py-12 text-center text-gray-500">
+                                <i class="fas fa-inbox text-6xl mb-4 text-gray-300"></i>
+                                <p class="text-lg font-semibold">Aucun reçu trouvé</p>
+                                <a th:href="@{/recus/create}" class="btn btn-primary mt-4">
+                                    <i class="fas fa-plus mr-2"></i>
+                                    Créer le premier reçu
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Scripts -->
+        <script>
+            function marquerRembourse(recuId) {
+                if (confirm('Marquer ce reçu comme remboursé ?')) {
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = '/recus/' + recuId + '/rembourser';
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            }
+
+            function filterByPays(pays) {
+                // Implementation for filtering
+                console.log('Filter by pays:', pays);
+            }
+
+            function filterByType(type) {
+                // Implementation for filtering
+                console.log('Filter by type:', type);
+            }
+
+            function applyFilters() {
+                // Implementation for applying all filters
+                console.log('Applying filters...');
+            }
+        </script>
+    </div>
+</body>
+
+</html>

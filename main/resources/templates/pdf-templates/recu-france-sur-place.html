@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            max-width: 120px;
+            margin-bottom: 10px;
+        }
+
+        .company-name {
+            font-size: 20pt;
+            font-weight: bold;
+            color: #FF6B35;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 18pt;
+            text-decoration: underline;
+            margin: 30px 0;
+        }
+
+        .recu-info {
+            margin: 20px 0;
+        }
+
+        .recu-info p {
+            margin: 5px 0;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+
+        table,
+        th,
+        td {
+            border: 2px solid #333;
+        }
+
+        th {
+            background-color: #f5f5f5;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 12px;
+        }
+
+        .montant {
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .reste-section {
+            margin: 20px 0;
+            font-size: 12pt;
+            font-weight: bold;
+        }
+
+        .signature-section {
+            margin-top: 50px;
+            display: table;
+            width: 100%;
+        }
+
+        .signature-box {
+            display: table-cell;
+            width: 48%;
+            vertical-align: top;
+        }
+
+        .signature-title {
+            font-weight: bold;
+            margin-bottom: 60px;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 1cm;
+            left: 2cm;
+            right: 2cm;
+            text-align: center;
+            font-size: 9pt;
+            color: #666;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="company-name">Campus International Maroc</div>
+    </div>
+
+    <!-- Titre -->
+    <h1>REÇU DE PAIEMENT</h1>
+
+    <!-- Info Reçu -->
+    <div class="recu-info">
+        <p><span class="label">Reçu N° :</span> <span th:text="${recu.reference}"></span></p>
+        <p><span class="label">DATE :</span> <span th:text="${dateFormatee}"></span></p>
+    </div>
+
+    <!-- Corps du reçu -->
+    <p>
+        Nous soussignés. <strong>CAMPUS INTERNATIONAL</strong> à CASABLANCA, déclare par la
+        présente avoir reçu une somme de <strong th:text="${montantFormate} + ' DH'"></strong>,
+        en espèce (non remboursable) de la part de
+        <strong>M. <span th:text="${client.nomComplet}"></span></strong>
+        titulaire du CIN N° <strong th:text="${client.cin}"></strong>.
+    </p>
+
+    <!-- Tableau -->
+    <table>
+        <thead>
+            <tr>
+                <th>DESCRIPTION</th>
+                <th style="width: 30%;">MONTANT</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td th:text="${recu.description}"></td>
+                <td class="montant" th:text="${montantFormate} + ' DH'"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Reste -->
+    <div class="reste-section">
+        <p>
+            <span class="label">Reste (frais de bureau après l'obtention d'admission finale) :</span>
+            <span th:text="${resteFormate} + ' DH'"></span>
+        </p>
+    </div>
+
+    <!-- Signatures -->
+    <div class="signature-section">
+        <div class="signature-box">
+            <p class="signature-title">Signature :</p>
+            <p><strong>CAMPUS INTERNATIONAL MAROC</strong></p>
+        </div>
+        <div class="signature-box" style="text-align: right;">
+            <p class="signature-title">Accusé de réception :</p>
+            <p>NOM :</p>
+            <p>PRENOM :</p>
+            <p>SIGNATURE :</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>16, Rue Des Asphodèles Quartier berger, 3ème étage. Maarif extension – Casablanca</p>
+        <p>+212 (664) 999 824 / 212 (522) 492 191 - contact@campusinternational.ma</p>
+    </div>
+</body>
+
+</html>
